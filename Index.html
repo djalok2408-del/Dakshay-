@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scam file</title>
+
+<style>
+body {
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+    overflow: hidden;
+}
+
+h1 {
+    text-align: center;
+    color: #b30059;
+}
+
+.buttons {
+    margin-top: 20px;
+}
+
+button {
+    padding: 14px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+#yes {
+    background: #ff4081;
+    color: white;
+}
+
+#no {
+    background: #444;
+    color: white;
+    position: absolute;
+}
+
+#msg {
+    margin-top: 15px;
+    font-size: 16px;
+    color: #660033;
+}
+
+#yay {
+    display: none;
+    text-align: center;
+}
+
+.heart {
+    position: fixed;
+    bottom: 0;
+    font-size: 24px;
+    animation: floatUp 3s linear forwards;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-100vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Neha ❤️<br>Will you be my Valentine?</h1>
+
+<div class="buttons">
+    <button id="yes">Yes 💖</button>
+    <button id="no">No 😒</button>
+</div>
+
+<div id="msg"></div>
+
+<div id="yay">
+    <h1>YAYYYYY!!! 🎉😍</h1>
+    <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" width="250">
+</div>
+
+<audio id="sound" src="https://www.fesliyanstudios.com/play-mp3/387"></audio>
+
+<script>
+let count = 0;
+const noBtn = document.getElementById("no");
+const msg = document.getElementById("msg");
+
+function moveNo() {
+    count++;
+    let x = Math.random() * (window.innerWidth - 120);
+    let y = Math.random() * (window.innerHeight - 60);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    if(count === 3) msg.innerHTML = "😂 Just say YES already!";
+    if(count === 5) msg.innerHTML = "😈 No option is disabled permanently";
+}
+
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+
+document.getElementById("yes").onclick = () => {
+    document.getElementById("sound").play();
+    document.body.innerHTML = document.getElementById("yay").innerHTML;
+    setInterval(createHeart, 300);
+};
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 3000);
+}
+</script>
+
+</body>
+</html>
